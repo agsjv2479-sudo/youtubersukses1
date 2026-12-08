@@ -1,0 +1,23 @@
+name = "creator-lndk999"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "ACCOUNTS_KV"
+id = "928dcf4e2eea4142b95046c4953065b5"
+
+[triggers]
+# Berjalan otomatis setiap 30 menit untuk pantau event baru & kirim laporan harian pukul 21:00 WIB
+crons = ["*/30 * * * *"]
+
+[vars]
+ADMIN_PASSWORD = "agung192700"
+DEFAULT_LANGUAGE = "id"
+DEFAULT_CURRENCY = "IDR"
+USD_TO_IDR_RATE = "16200"

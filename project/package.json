@@ -1,0 +1,15 @@
+{
+  "name": "creator-lndk99-youtube-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-channel YouTube Creator & Analytics Hub deployable on Cloudflare Workers with Static Assets",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "kv:create": "wrangler kv namespace create ACCOUNTS_KV",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

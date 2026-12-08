@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATOR LNDK99 — Pusat Multi-Channel YouTube</title>
+  <link rel="icon" type="image/png" href="/logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Layar Kunci Login (Wajib masukkan kata sandi sebelum masuk dashboard) -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card glass-panel">
+      <div class="auth-brand-wrap">
+        <img src="/logo-lndk99.jpg" alt="CREATOR LNDK99" class="auth-logo-banner" />
+      </div>
+      <h2 style="text-align:center;">Masuk ke Dashboard Creator</h2>
+      <p class="muted" style="text-align:center;margin:6px 0 16px;">Masukkan kata sandi untuk mengakses akun YouTube terhubung, upload video, dan analitik.</p>
+      <form id="login-form" class="stack-form">
+        <input type="password" id="login-password" class="input" placeholder="Masukkan kata sandi..." autocomplete="current-password" required />
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Buka Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Overlay Sidebar Mobile -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Sidebar Kiri -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <img src="/logo-icon.png" alt="CREATOR LNDK99" class="brand-cube brand-logo-icon" />
+          <div>
+            <div class="brand-sub">CREATOR</div>
+            <div class="brand-main">LNDK99</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Navigasi utama">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <span>Dasbor</span>
+          </button>
+
+
+          <button class="nav-item" data-view="channels">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span>Kelola Multi-Channel</span>
+          </button>
+
+          <button class="nav-item" data-view="analytics">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <span>Analitik Detail</span>
+          </button>
+
+          <button class="nav-item" data-view="scheduler">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            <span>Upload & Jadwal Konten</span>
+          </button>
+
+          <button class="nav-item" data-view="comments">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span style="flex:1;">Komentar & Anti-Spam</span>
+            <span id="cmt-spam-badge" class="cmt-nav-badge hidden">0</span>
+          </button>
+
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-channels">
+        <div class="sidebar-section-title">CHANNEL TERHUBUNG</div>
+        <div id="sidebar-channel-list" class="sidebar-channel-list"></div>
+      </div>
+    </aside>
+
+    <!-- Area Utama -->
+    <div class="main-area">
+      <!-- Header Atas -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Buka Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="global-search" type="search" placeholder="Cari channel, video, atau negara..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-upload-quick" class="btn btn-accent-upload" title="Upload Video ke YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload Video</span>
+          </button>
+
+          <button id="btn-connected-accounts" class="btn btn-connected">
+            <span class="plus-box">+</span>
+            <span id="connected-count-label">Akun Terhubung (4/10)</span>
+          </button>
+
+          <button id="btn-currency-toggle" class="btn btn-ghost-pill" title="Ganti Mata Uang IDR / USD">
+            IDR
+          </button>
+
+          <div class="notif-wrap">
+            <button id="btn-notifications" class="icon-btn" aria-label="Notifikasi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notif-badge" class="notif-badge">1</span>
+            </button>
+          </div>
+
+          <div class="profile-menu-wrap">
+            <button id="btn-profile-menu" class="profile-btn">
+              <div class="profile-avatar">C</div>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="profile-dropdown" class="dropdown-menu hidden">
+              <div class="dropdown-header">
+                <div class="dropdown-title">Creator LNDK99</div>
+                <div id="mode-indicator-text" class="dropdown-sub">Mode Demo</div>
+              </div>
+              <button class="dropdown-item" id="dd-demo-toggle">Tampilkan Data Demo</button>
+              <button class="dropdown-item" id="dd-open-settings">Pengaturan Cloudflare & OAuth</button>
+              <button class="dropdown-item danger" id="dd-logout">Kunci Dashboard (Keluar)</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Banner Status -->
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <!-- Konten Halaman -->
+      <main class="content">
+        <!-- HALAMAN 1: DASBOR -->
+        <section id="view-dashboard" class="view active">
+          <div class="page-head">
+            <div class="page-head-left">
+              <img src="/logo-lndk99.jpg" alt="CREATOR LNDK99" class="dash-logo-banner" />
+              <h1>Selamat Datang, Creator</h1>
+              <button id="btn-sync-all" class="sync-pill" title="Sinkronkan Analitik & Video YouTube">
+                <svg class="sync-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Sinkron</span>
+                <span class="sync-toggle-dot"></span>
+              </button>
+            </div>
+
+            <div class="page-head-right">
+              <select id="dash-channel-filter" class="select-compact" aria-label="Filter berdasarkan channel">
+                <option value="all">Semua Channel Terhubung</option>
+              </select>
+              <select id="dash-days-filter" class="select-compact" aria-label="Rentang waktu">
+                <option value="7">7 Hari Terakhir</option>
+                <option value="30" selected>30 Hari Terakhir</option>
+                <option value="90">90 Hari Terakhir</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ringkasan Kartu Analitik -->
+          <div class="section-header-row">
+            <h2 class="section-title">Ringkasan Kartu Analitik</h2>
+            <span id="mode-pill" class="mode-pill demo">DATA DEMO</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-red">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Subscriber</span>
+                <span id="kpi-subs-delta" class="delta-pill down">↘ 1.7%</span>
+              </div>
+              <div id="kpi-subs-value" class="kpi-value">4.8M</div>
+              <div id="spark-subs" class="kpi-spark"></div>
+            </div>
+
+            <div class="kpi-card kpi-cyan">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Penonton (Views)</span>
+                <span id="kpi-views-delta" class="delta-pill up">↗ 42.6%</span>
+              </div>
+              <div id="kpi-views-value" class="kpi-value">42.6M</div>
+              <div id="spark-views" class="kpi-spark"></div>
+            </div>
+
+            <div class="kpi-card kpi-indigo">
+              <div class="kpi-top">
+                <span class="kpi-label">Waktu Tonton</span>
+                <span id="kpi-watch-delta" class="delta-pill up">↗ 12.6%</span>
+              </div>
+              <div id="kpi-watch-value" class="kpi-value">12.5M Jam</div>
+              <div id="spark-watch" class="kpi-spark"></div>
+            </div>
+
+            <div class="kpi-card kpi-teal">
+              <div class="kpi-top">
+                <span class="kpi-label">Estimasi Penghasilan</span>
+                <span id="kpi-rev-delta" class="delta-pill up">↗ 2.37%</span>
+              </div>
+              <div id="kpi-rev-value" class="kpi-value">Rp 2.02M</div>
+              <div id="spark-rev" class="kpi-spark"></div>
+            </div>
+          </div>
+
+          <!-- Bagian Tengah: Pusat Channel + Grafik Interaktif -->
+          <div class="hub-grid">
+            <div class="hub-col">
+              <div class="section-title-outside">Pusat Manajemen Channel</div>
+              <div class="glass-panel hub-panel">
+                <div class="panel-header">
+                  <span id="hub-active-title" class="panel-title">Channel YouTube Aktif</span>
+                  <button id="btn-hub-add" class="btn-icon-text" title="Hubungkan akun YouTube lain">+ Tambah</button>
+                </div>
+                <div id="hub-channels-grid" class="hub-channels-grid"></div>
+              </div>
+            </div>
+
+            <div class="hub-col">
+              <div class="section-title-outside">Grafik Analitik Interaktif</div>
+              <div class="glass-panel chart-panel">
+                <div class="panel-header">
+                  <span id="main-chart-title" class="panel-title">Performa Seiring Waktu (30 Hari Terakhir)</span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="dot cyan"></span>Penonton</span>
+                    <span class="dot-sep"></span>
+                    <span class="legend-item"><span class="dot red"></span>Subscriber</span>
+                  </div>
+                </div>
+                <div id="main-chart-container" class="main-chart-container"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Video Terbaru -->
+          <div class="section-header-row mt-20">
+            <h2 class="section-title">Daftar Video Terbaru</h2>
+            <button id="btn-view-all-videos" class="btn-link">Buka Uploader & Jadwal →</button>
+          </div>
+          <div id="recent-videos-grid" class="recent-videos-grid"></div>
+
+          <!-- Ringkasan Negara Penonton -->
+          <div class="section-header-row mt-20">
+            <h2 class="section-title">Negara Penonton Teratas (Views & Penghasilan)</h2>
+            <button id="btn-open-geo-analytics" class="btn-link">Lihat Semua Negara →</button>
+          </div>
+          <div class="glass-panel geo-snapshot-panel">
+            <div id="dash-countries-grid" class="dash-countries-grid"></div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 2: KELOLA MULTI-CHANNEL -->
+        <section id="view-channels" class="view">
+          <div class="page-head">
+            <div class="page-head-left">
+              <h1>Kelola Multi-Channel (Ternak Akun)</h1>
+            </div>
+            <div class="page-head-right">
+              <button id="btn-mc-sync" class="btn btn-secondary">Sinkronkan Semua Channel</button>
+              <button id="btn-mc-connect" class="btn btn-primary">+ Hubungkan Akun YouTube</button>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Daftar Akun / Channel YouTube Terhubung</div>
+                <div class="muted small">Kelola banyak akun YouTube sekaligus — atur label niche, upload langsung ke channel tertentu, atau cek performa masing-masing akun.</div>
+              </div>
+            </div>
+            <div id="mc-table-wrap" class="table-wrap"></div>
+          </div>
+
+          <!-- Panel Kelola Video Per Channel (tepat di bawah tabel channel agar langsung terlihat) -->
+          <div id="channel-videos-panel" class="glass-panel mt-20 hidden">
+            <div class="panel-header" style="flex-wrap:wrap;gap:12px;">
+              <div class="sidebar-ch-left" style="gap:12px;">
+                <img id="cv-channel-avatar" class="ch-avatar-sm hidden" src="" alt="" style="width:40px;height:40px;" />
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span id="cv-panel-title" class="panel-title">Video Channel</span>
+                    <span id="cv-video-count-pill" class="mode-pill live">0 Video</span>
+                  </div>
+                  <div id="cv-panel-sub" class="muted small">Lihat jumlah video, cari judul, edit metadata, atau hapus video langsung dari YouTube.</div>
+                </div>
+              </div>
+              <div class="row-actions" style="flex-wrap:wrap;">
+                <button type="button" id="cv-refresh-btn" class="btn btn-secondary btn-sm">🔄 Muat Ulang</button>
+                <button type="button" id="cv-upload-here" class="btn btn-primary btn-sm">+ Upload ke Channel Ini</button>
+                <button type="button" id="cv-close" class="btn btn-secondary btn-sm">Tutup</button>
+              </div>
+            </div>
+
+            <div class="cv-toolbar">
+              <input type="search" id="cv-search-input" class="input cv-search" placeholder="Cari judul video di channel ini..." />
+              <select id="cv-privacy-filter" class="select-compact" aria-label="Filter privasi video">
+                <option value="all">Semua Privasi</option>
+                <option value="public">Publik</option>
+                <option value="unlisted">Tidak Publik</option>
+                <option value="private">Pribadi / Terjadwal</option>
+              </select>
+            </div>
+
+            <div id="cv-list" class="table-wrap"></div>
+            <div id="cv-load-more-wrap" class="cv-load-more hidden">
+              <button type="button" id="cv-load-more-btn" class="btn btn-secondary">Muat 50 Video Berikutnya</button>
+            </div>
+          </div>
+
+          <!-- Tracker Target Monetisasi Per Channel (YPP) -->
+          <div class="glass-panel mt-20">
+            <div class="panel-header" style="flex-wrap:wrap;gap:10px;">
+              <div>
+                <div class="panel-title">Tracker Target Monetisasi Per Channel (YouTube Partner Program)</div>
+                <div class="muted small">Pantau progres syarat monetisasi tiap akun: <strong>1.000 Subscriber</strong> + <strong>4.000 Jam Tayang (365 hari)</strong> atau <strong>10 Juta Shorts Views (90 hari)</strong>.</div>
+              </div>
+              <span class="mode-pill live">TARGET YPP</span>
+            </div>
+            <div id="ypp-tracker-grid" class="ypp-grid"></div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 3: ANALITIK DETAIL -->
+        <section id="view-analytics" class="view">
+          <div class="page-head">
+            <div class="page-head-left">
+              <h1>Analitik Detail & Negara</h1>
+            </div>
+            <div class="page-head-right">
+              <select id="an-channel-filter" class="select-compact"></select>
+              <select id="an-days-filter" class="select-compact">
+                <option value="7">7 Hari Terakhir</option>
+                <option value="30" selected>30 Hari Terakhir</option>
+                <option value="90">90 Hari Terakhir</option>
+              </select>
+              <button id="btn-export-csv" class="btn btn-secondary">Ekspor CSV</button>
+            </div>
+          </div>
+
+          <div class="analytics-summary-strip" id="an-summary-strip"></div>
+
+          <div class="analytics-split-grid mt-20">
+            <div class="glass-panel">
+              <div class="panel-header">
+                <span class="panel-title">Penonton Berdasarkan Negara</span>
+                <span class="muted small">Diurutkan dari Penonton Terbanyak</span>
+              </div>
+              <div id="an-countries-table" class="table-wrap"></div>
+            </div>
+
+            <div class="glass-panel">
+              <div class="panel-header">
+                <span class="panel-title">Sumber Trafik Penonton</span>
+                <span class="muted small">Asal Penemuan Video</span>
+              </div>
+              <div id="an-traffic-list" class="traffic-list"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel mt-20">
+            <div class="panel-header">
+              <span class="panel-title">Performa Video Teratas</span>
+            </div>
+            <div id="an-videos-table" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 4: STUDIO UPLOAD & JADWAL KONTEN (ALA YOUTUBE STUDIO) -->
+        <section id="view-scheduler" class="view">
+          <div class="page-head">
+            <div class="page-head-left">
+              <h1>YouTube Upload Studio & Jadwal Konten</h1>
+            </div>
+            <div class="page-head-right">
+              <div class="yt-mode-tabs" role="tablist" aria-label="Pilih format video">
+                <button type="button" id="btn-mode-long" class="yt-mode-tab active" data-format="long">
+                  🎬 Video Panjang (16:9)
+                </button>
+                <button type="button" id="btn-mode-shorts" class="yt-mode-tab" data-format="shorts">
+                  📱 YouTube Shorts (9:16)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDIO UPLOAD ALA YOUTUBE -->
+          <div class="glass-panel yt-studio-panel">
+            <div class="yt-studio-header">
+              <div class="yt-studio-title-wrap">
+                <span class="yt-studio-badge" id="up-format-badge">VIDEO PANJANG (16:9)</span>
+                <div>
+                  <div class="panel-title" id="up-studio-heading">Upload Video Panjang ke YouTube</div>
+                  <div class="muted small" id="up-studio-sub">Upload langsung dari browser ke channel YouTube pilihan Anda dengan pratinjau langsung.</div>
+                </div>
+              </div>
+              <div class="yt-channel-picker">
+                <img id="up-channel-avatar" class="ch-avatar-sm" src="" alt="" />
+                <select id="up-channel" class="select-compact" required aria-label="Channel tujuan"></select>
+                <span id="up-channel-oauth-badge" class="oauth-pill" title="Google Project OAuth & sisa kuota upload channel ini">🔑 Project Utama</span>
+              </div>
+            </div>
+
+            <form id="upload-form" class="yt-studio-grid">
+              <!-- KOLOM KIRI: DETAIL FORM ALA YOUTUBE STUDIO -->
+              <div class="yt-studio-left stack-form">
+                <!-- 1. Pilih File Video -->
+                <div class="yt-section-card">
+                  <div class="yt-step-label">1. File Video</div>
+                  <div id="up-dropzone" class="yt-dropzone">
+                    <input type="file" id="up-file" accept="video/*" hidden />
+                    <div class="yt-drop-circle">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <div id="up-file-label" class="yt-drop-title">Tarik & letakkan file video, atau klik untuk memilih</div>
+                    <div id="up-file-meta" class="muted small">Mendukung MP4, MOV, MKV, WebM • Tanpa batas ukuran worker (chunked upload 8MB)</div>
+                  </div>
+                  <div id="up-format-warning" class="alert-box hidden"></div>
+                </div>
+
+                <!-- 2. Detail Judul, Deskripsi & Thumbnail -->
+                <div class="yt-section-card stack-form">
+                  <div class="yt-step-label">2. Detail Video</div>
+                  <div class="field">
+                    <div class="field-head">
+                      <label>Judul Video (wajib)</label>
+                      <span id="up-title-count" class="muted small">0/100</span>
+                    </div>
+                    <input type="text" id="up-title" class="input" maxlength="100" placeholder="Tambahkan judul yang menggambarkan video Anda..." required />
+                  </div>
+
+                  <div class="field">
+                    <div class="field-head">
+                      <label>Deskripsi</label>
+                      <div class="row-actions">
+                        <button type="button" id="btn-insert-shorts-tag" class="btn-link">+ #Shorts</button>
+                        <button type="button" id="btn-apply-template" class="btn-link">Template SEO</button>
+                        <span id="up-desc-count" class="muted small">0/5000</span>
+                      </div>
+                    </div>
+                    <textarea id="up-desc" class="input textarea" rows="4" maxlength="5000" placeholder="Ceritakan tentang video Anda kepada penonton, tambahkan chapter, link, atau #Shorts..."></textarea>
+                  </div>
+
+                  <div class="field">
+                    <label>Thumbnail</label>
+                    <div class="yt-thumb-row">
+                      <label for="up-thumb" class="yt-thumb-picker" title="Upload thumbnail JPG/PNG">
+                        <input type="file" id="up-thumb" accept="image/jpeg,image/png,image/webp" hidden />
+                        <img id="up-thumb-preview-img" class="hidden" alt="Preview thumbnail" />
+                        <span id="up-thumb-placeholder">+ Upload Thumbnail<br><small class="muted">1280×720 (JPG/PNG)</small></span>
+                      </label>
+                      <div class="muted small">
+                        <div id="up-thumb-note">Pilih gambar menarik agar rasio klik (CTR) tinggi. Untuk YouTube Shorts, thumbnail kustom bersifat opsional (frame otomatis dipakai jika kosong).</div>
+                        <button type="button" id="btn-clear-thumb" class="btn-link hidden" style="margin-top:6px;">Hapus thumbnail kustom</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Tag, Kategori & Penonton -->
+                <div class="yt-section-card stack-form">
+                  <div class="yt-step-label">3. Kategori, Tag & Penonton</div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label>Kategori</label>
+                      <select id="up-category" class="input">
+                        <option value="22">Orang & Blog</option>
+                        <option value="20">Game</option>
+                        <option value="24">Hiburan</option>
+                        <option value="27">Pendidikan</option>
+                        <option value="28">Sains & Teknologi</option>
+                        <option value="26">Cara & Gaya</option>
+                        <option value="10">Musik</option>
+                        <option value="25">Berita & Politik</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <div class="field-head">
+                        <label>Tag (pisahkan koma)</label>
+                        <span id="up-tags-count" class="muted small">0/480</span>
+                      </div>
+                      <input type="text" id="up-tags" class="input" placeholder="youtube, tutorial, viral" />
+                    </div>
+                  </div>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="up-kids" />
+                    <span>Ya, video ini dibuat untuk anak-anak</span>
+                  </label>
+                </div>
+
+                <!-- 4. Visibilitas ala YouTube Studio -->
+                <div class="yt-section-card stack-form">
+                  <div class="yt-step-label">4. Visibilitas & Jadwal Tayang</div>
+                  <div class="yt-vis-grid">
+                    <label class="yt-vis-card">
+                      <input type="radio" name="up-visibility" value="private" checked />
+                      <div>
+                        <strong>🔒 Pribadi (Private)</strong>
+                        <div class="muted small">Hanya Anda yang dapat menonton</div>
+                      </div>
+                    </label>
+                    <label class="yt-vis-card">
+                      <input type="radio" name="up-visibility" value="unlisted" />
+                      <div>
+                        <strong>🔗 Tidak Publik (Unlisted)</strong>
+                        <div class="muted small">Siapa saja dengan link bisa menonton</div>
+                      </div>
+                    </label>
+                    <label class="yt-vis-card">
+                      <input type="radio" name="up-visibility" value="public" />
+                      <div>
+                        <strong>🌐 Publik (Public)</strong>
+                        <div class="muted small">Langsung tayang untuk semua orang</div>
+                      </div>
+                    </label>
+                    <label class="yt-vis-card">
+                      <input type="radio" name="up-visibility" value="schedule" />
+                      <div>
+                        <strong>🗓️ Jadwalkan (Schedule)</strong>
+                        <div class="muted small">Pilih tanggal & jam rilis otomatis</div>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div id="up-schedule-box" class="field hidden">
+                    <label>Tanggal & Jam Tayang Otomatis</label>
+                    <input type="datetime-local" id="up-publish-at" class="input" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- KOLOM KANAN: PRATINJAU ALA YOUTUBE / SHORTS + PROGRESS UPLOAD -->
+              <div class="yt-studio-right">
+                <div class="yt-preview-box">
+                  <div class="panel-header" style="margin-bottom:10px;">
+                    <span class="panel-title">Pratinjau Video</span>
+                    <span id="up-preview-ratio-badge" class="mode-pill live">16:9 LONG</span>
+                  </div>
+
+                  <div id="up-preview-stage" class="yt-preview-stage long">
+                    <video id="up-video-player" class="hidden" controls playsinline></video>
+                    <div id="up-preview-empty" class="yt-preview-empty">
+                      <div class="yt-play-icon">▶</div>
+                      <div class="muted small">Pilih file video untuk melihat pratinjau langsung</div>
+                    </div>
+                    <!-- Overlay ala YouTube Shorts saat mode Shorts aktif -->
+                    <div id="up-shorts-overlay" class="yt-shorts-overlay hidden">
+                      <div class="shorts-actions-col">
+                        <span>👍<small>Like</small></span>
+                        <span>💬<small>Komen</small></span>
+                        <span>↗️<small>Bagikan</small></span>
+                      </div>
+                      <div class="shorts-meta-bottom">
+                        <div id="up-shorts-handle" class="shorts-handle">@channel</div>
+                        <div id="up-shorts-title-preview" class="shorts-title-preview">Judul Shorts Anda...</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="yt-preview-card-meta">
+                    <div id="up-preview-title" class="yt-preview-title">Judul video Anda akan tampil di sini</div>
+                    <div class="yt-preview-sub">
+                      <span id="up-preview-channel">Channel YouTube</span> •
+                      <span id="up-preview-vis">Pribadi</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Progress & Hasil Upload -->
+                <div id="upload-progress-wrap" class="upload-progress-wrap hidden">
+                  <div class="progress-head">
+                    <span id="upload-progress-text">Menyiapkan upload...</span>
+                    <span id="upload-progress-pct">0%</span>
+                  </div>
+                  <div class="progress-bar"><div id="upload-progress-fill" class="progress-fill"></div></div>
+                </div>
+
+                <div id="upload-result-box" class="yt-result-box hidden">
+                  <div class="yt-result-head">✅ Video Berhasil Diupload ke YouTube!</div>
+                  <div class="copy-row">
+                    <code id="upload-result-link">https://youtu.be/...</code>
+                    <button type="button" id="btn-copy-video-link" class="btn btn-secondary btn-sm">Salin</button>
+                    <a id="btn-open-video-yt" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buka</a>
+                  </div>
+                </div>
+
+                <button type="submit" id="btn-start-upload" class="btn btn-primary btn-full" style="padding:12px 16px;font-size:14px;">
+                  🚀 Upload ke YouTube Sekarang
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ANTREAN & PERENCANA JADWAL KONTEN (TERHUBUNG KE STUDIO UPLOAD) -->
+          <div class="glass-panel mt-20">
+            <div class="panel-header" style="flex-wrap:wrap;gap:10px;">
+              <div>
+                <span class="panel-title">Antrean & Perencana Jadwal Konten</span>
+                <div class="muted small">Rencanakan jadwal video Long maupun Shorts per channel. Klik <strong>▶ Upload Sekarang</strong> pada antrean untuk langsung mengisi Studio Upload di atas.</div>
+              </div>
+              <div class="yt-queue-filters">
+                <button type="button" class="btn btn-secondary btn-sm qf-btn active" data-qfilter="all">Semua</button>
+                <button type="button" class="btn btn-secondary btn-sm qf-btn" data-qfilter="shorts">Shorts</button>
+                <button type="button" class="btn btn-secondary btn-sm qf-btn" data-qfilter="long">Video Panjang</button>
+                <button type="button" class="btn btn-secondary btn-sm qf-btn" data-qfilter="yt_scheduled">Terjadwal di YouTube</button>
+              </div>
+            </div>
+
+            <div class="scheduler-queue-grid">
+              <form id="schedule-form" class="stack-form yt-section-card">
+                <div class="yt-step-label">+ Tambah Rencana Upload</div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label>Format Konten</label>
+                    <select id="sch-format" class="input">
+                      <option value="long">🎬 Video Panjang (16:9)</option>
+                      <option value="shorts">📱 YouTube Shorts (9:16)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Channel Tujuan</label>
+                    <select id="sch-channel" class="input"></select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Judul / Ide Video</label>
+                  <input type="text" id="sch-title" class="input" placeholder="Contoh: 10 Tools AI Terbaik 2026" required />
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label>Tanggal & Jam Tayang Target</label>
+                    <input type="datetime-local" id="sch-date" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label>Niche / Kategori</label>
+                    <input type="text" id="sch-niche" class="input" placeholder="AI / Shorts / Keuangan" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Catatan / Draf Deskripsi (Opsional)</label>
+                  <textarea id="sch-notes" class="input textarea" rows="2" placeholder="Link, keyword, atau script singkat..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-secondary">Tambah ke Antrean Konten</button>
+              </form>
+
+              <div id="schedule-list" class="schedule-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN 4B: KOTAK MASUK KOMENTAR & ANTI-SPAM -->
+        <section id="view-comments" class="view">
+          <div class="page-head">
+            <div class="page-head-left">
+              <h1>Komentar Terpusat & Anti-Spam</h1>
+            </div>
+            <div class="page-head-right" style="flex-wrap:wrap;">
+              <select id="cmt-channel-filter" class="select-compact" aria-label="Filter channel komentar">
+                <option value="all">Semua Channel</option>
+              </select>
+              <button type="button" id="btn-cmt-refresh" class="btn btn-secondary">🔄 Muat Komentar</button>
+              <button type="button" id="btn-cmt-clean-spam" class="btn btn-danger">🧹 Auto-Hapus Semua Spam (<span id="cmt-clean-count">0</span>)</button>
+            </div>
+          </div>
+
+          <!-- Pengaturan Kata Kunci Anti-Spam -->
+          <div class="glass-panel">
+            <div class="panel-header" style="flex-wrap:wrap;gap:10px;">
+              <div>
+                <div class="panel-title">Filter Kata Kunci Spam Otomatis (Anti-Judol / Link Phishing)</div>
+                <div class="muted small">Sistem otomatis menandai komentar berisikan link URL (<code>http/https/t.me/wa.me</code>) dan kata kunci terlarang di bawah ini.</div>
+              </div>
+              <div class="yt-queue-filters">
+                <button type="button" class="btn btn-secondary btn-sm cmt-tab-btn active" data-cmttab="all">Semua</button>
+                <button type="button" class="btn btn-secondary btn-sm cmt-tab-btn" data-cmttab="unreplied">Belum Dibalas</button>
+                <button type="button" class="btn btn-secondary btn-sm cmt-tab-btn" data-cmttab="spam">⚠️ Terdeteksi Spam</button>
+              </div>
+            </div>
+
+            <form id="spam-keywords-form" class="copy-row" style="margin-top:0;flex-wrap:wrap;">
+              <input type="text" id="cmt-spam-keywords" class="input" style="flex:1;min-width:240px;" placeholder="Kata kunci tambahan (pisahkan koma): slot, gacor, judi, pinjol, t.me/" />
+              <label class="checkbox-label">
+                <input type="checkbox" id="cmt-ban-spammer" />
+                <span>Sekalian blokir akun spammer</span>
+              </label>
+              <button type="submit" class="btn btn-secondary btn-sm">Simpan Filter</button>
+            </form>
+          </div>
+
+          <!-- Daftar Komentar -->
+          <div id="cmt-list" class="cmt-list mt-16"></div>
+        </section>
+
+        <!-- HALAMAN 5: PENGATURAN & PANDUAN CLOUDFLARE -->
+        <section id="view-settings" class="view">
+          <div class="page-head">
+            <div class="page-head-left">
+              <h1>Pengaturan & Integrasi Cloudflare</h1>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="glass-panel">
+              <div class="panel-header">
+                <span class="panel-title">Status Koneksi Cloudflare & Google OAuth</span>
+              </div>
+              <div id="health-checklist" class="health-checklist"></div>
+
+              <div class="redirect-box mt-16">
+                <label class="small muted">Authorized Redirect URI (salin ke Google Cloud Console):</label>
+                <div class="copy-row">
+                  <code id="redirect-uri-code">Memuat...</code>
+                  <button id="btn-copy-redirect" class="btn btn-secondary btn-sm">Salin</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <div class="panel-header">
+                <span class="panel-title">Preferensi Tampilan</span>
+              </div>
+              <form id="settings-form" class="stack-form">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label>Mata Uang Tampilan</label>
+                    <select id="set-currency" class="input">
+                      <option value="IDR">IDR (Rp)</option>
+                      <option value="USD">USD ($)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Kurs USD → IDR</label>
+                    <input type="number" id="set-rate" class="input" value="16200" min="1000" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field">
+                    <label>Target Slot Akun (mis. 4/10)</label>
+                    <input type="number" id="set-slots" class="input" value="10" min="1" max="100" />
+                  </div>
+                  <div class="field">
+                    <label>Bahasa Antarmuka</label>
+                    <select id="set-lang" class="input">
+                      <option value="id">Bahasa Indonesia</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Rotasi Multi Google Project OAuth -->
+          <div class="glass-panel mt-20">
+            <div class="panel-header" style="flex-wrap:wrap;gap:12px;">
+              <div>
+                <span class="panel-title">🔑 Rotasi Multi Google Project OAuth (Perbesar Kuota Upload Harian)</span>
+                <div class="muted small">Setiap 1 Google Cloud Project punya kuota 10.000 unit/hari (~5–6 upload). Tambahkan beberapa Project OAuth lalu hubungkan channel secara merata agar tidak mentok kuota harian.</div>
+              </div>
+              <div class="row-actions" style="flex-wrap:wrap;">
+                <span id="oauth-total-capacity-pill" class="mode-pill live">1 Project • 10.000 unit/hari</span>
+              </div>
+            </div>
+
+            <div class="oauth-rotation-bar">
+              <div class="field" style="min-width:260px;flex:1;">
+                <label>Strategi Rotasi Saat Tambah Channel Baru</label>
+                <select id="oauth-rotation-mode" class="input">
+                  <option value="least_loaded">Otomatis Seimbang — Pilih Sisa Kuota Terbanyak & Channel Tersedikit (Direkomendasikan)</option>
+                  <option value="round_robin">Giliran Berurutan (Round-Robin) Tiap Project Aktif</option>
+                </select>
+              </div>
+              <div class="oauth-next-box">
+                <span class="muted small">Target Auto-Rotasi Berikutnya:</span>
+                <strong id="oauth-next-project-label" style="color:#38bdf8;">Project Utama (Cloudflare Env)</strong>
+              </div>
+            </div>
+
+            <div id="oauth-projects-list" class="oauth-projects-grid mt-16"></div>
+
+            <form id="oauth-project-form" class="oauth-add-form stack-form mt-20">
+              <div class="oauth-add-head">
+                <strong>+ Tambah Google Project OAuth Baru</strong>
+                <span class="muted small">Gunakan Redirect URI yang sama di Google Cloud Console → Credentials → OAuth Client ID.</span>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label>Nama Project (Label Bebas)</label>
+                  <input type="text" id="oauth-proj-name" class="input" placeholder="Contoh: Project Ternak 2" maxlength="60" required />
+                </div>
+                <div class="field">
+                  <label>Limit Kuota Harian (Unit)</label>
+                  <input type="number" id="oauth-proj-limit" class="input" value="10000" min="1000" max="5000000" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label>Google Client ID</label>
+                  <input type="text" id="oauth-proj-client-id" class="input" placeholder="1234567890-xxxx.apps.googleusercontent.com" autocomplete="off" required />
+                </div>
+                <div class="field">
+                  <label>Google Client Secret</label>
+                  <input type="password" id="oauth-proj-client-secret" class="input" placeholder="GOCSPX-xxxxxxxxxxxx" autocomplete="off" required />
+                </div>
+              </div>
+              <div class="row-actions" style="flex-wrap:wrap;justify-content:space-between;align-items:center;">
+                <button type="submit" class="btn btn-primary">Simpan & Aktifkan Google Project</button>
+                <span class="muted small">Alternatif (0 kuota KV): bisa juga pasang <code>GOOGLE_CLIENT_ID_2</code> &amp; <code>GOOGLE_CLIENT_SECRET_2</code> di Cloudflare Secrets.</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Notifikasi Laporan Harian & Update Otomatis Telegram -->
+          <div class="glass-panel mt-20">
+            <div class="panel-header">
+              <div>
+                <span class="panel-title">Notifikasi Otomatis & Laporan Harian Telegram (Dengan Grafik & Gambar)</span>
+                <div class="muted small">Pantau channel otomatis setiap 30 menit: kirim pesan + gambar grafik/thumbnail ke Telegram setiap ada video baru, milestone subscriber, lonjakan views, upload selesai, error koneksi, serta rekap harian pukul 21:00 WIB.</div>
+              </div>
+              <span id="tg-status-pill" class="mode-pill demo">BELUM DIATUR</span>
+            </div>
+
+            <form id="telegram-form" class="stack-form">
+              <div class="form-row-2">
+                <div class="field">
+                  <label>Telegram Bot Token (dari @BotFather)</label>
+                  <input type="password" id="tg-bot-token" class="input" placeholder="123456789:ABCdefGHIjklMNO..." autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label>Telegram Chat ID (dari @userinfobot)</label>
+                  <input type="text" id="tg-chat-id" class="input" placeholder="Contoh: 987654321 atau -100123456789" />
+                </div>
+              </div>
+
+              <div class="checkbox-row" style="flex-wrap:wrap;gap:14px;">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="tg-auto-events" checked />
+                  <span>Notif Otomatis Info Terbaru (Video Baru, Milestone, Lonjakan Views, Error, Akun Baru)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="tg-enabled" />
+                  <span>Laporan Harian Otomatis (21:00 WIB + Grafik PNG)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="tg-notify-upload" checked />
+                  <span>Notif + Gambar Thumbnail Saat Upload Selesai</span>
+                </label>
+                <span id="tg-last-sent" class="muted small"></span>
+              </div>
+
+              <div class="row-actions" style="flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan Telegram</button>
+                <button type="button" id="btn-tg-test" class="btn btn-secondary">Kirim Tes Gambar & Pesan</button>
+                <button type="button" id="btn-tg-report-now" class="btn btn-secondary">Kirim Laporan Grafik Sekarang</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-panel mt-20">
+            <div class="panel-header">
+              <span class="panel-title">Panduan Pasang di Cloudflare & Hubungkan Akun YouTube</span>
+            </div>
+            <div class="guide-steps">
+              <div class="guide-step">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Google Cloud Console (OAuth 2.0)</strong>
+                  <p class="muted small">Buat project di Google Cloud Console → aktifkan <em>YouTube Data API v3</em> dan <em>YouTube Analytics API</em> → buat OAuth Client ID (Web Application) → masukkan Authorized Redirect URI di atas → tambahkan semua email akun YouTube Anda ke <em>Test Users</em> (atau Publish App).</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Cloudflare Workers & Penyimpanan KV</strong>
+                  <p class="muted small">Buat KV Namespace bernama <code>ACCOUNTS_KV</code> di Cloudflare Dashboard, bind ke Worker ini, lalu isi Secrets: <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code>, <code>TOKEN_ENCRYPTION_KEY</code>, dan <code>ADMIN_PASSWORD</code> (default: <code>agung192700</code>).</p>
+                </div>
+              </div>
+              <div class="guide-step">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Hubungkan Banyak Akun (Ternak Akun)</strong>
+                  <p class="muted small">Klik tombol <strong>+ Akun Terhubung</strong> di kanan atas → pilih akun Google/YouTube yang ingin dihubungkan. Ulangi untuk channel ke-2, ke-3, ke-4, dst. Token refresh terenkripsi AES-256-GCM di Cloudflare KV.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Hubungkan Akun YouTube -->
+  <div id="modal-connect" class="modal-backdrop hidden">
+    <div class="modal glass-panel">
+      <div class="modal-header">
+        <h3>Hubungkan Akun YouTube</h3>
+        <button class="modal-close" data-close-modal="modal-connect">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">
+          Tambahkan channel YouTube baru ke <strong>CREATOR LNDK99</strong>. Setiap kali Anda klik Hubungkan, Google akan menampilkan pemilih akun (<code>select_account</code>) agar Anda bisa menambah banyak channel tanpa logout akun lain.
+        </p>
+        <div id="connect-status-warning" class="alert-box hidden"></div>
+        <div id="connect-reconnect-hint" class="oauth-reconnect-hint hidden"></div>
+        <div class="field mt-12">
+          <label>Google Project OAuth (Sumber Kuota 10.000 Unit/Hari)</label>
+          <select id="connect-project-select" class="input">
+            <option value="auto">🔄 Auto-Rotasi (Pilih Project Paling Lega)</option>
+          </select>
+        </div>
+        <label class="checkbox-label mt-12">
+          <input type="checkbox" id="connect-include-monetary" checked />
+          <span>Minta izin data Penghasilan / Monetisasi (centang jika channel sudah monetisasi & project Google mendukung)</span>
+        </label>
+        <div class="modal-actions mt-16">
+          <button id="btn-oauth-start" class="btn btn-primary btn-full">
+            Lanjutkan dengan Google OAuth →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Metadata Video -->
+  <div id="modal-edit-video" class="modal-backdrop hidden">
+    <div class="modal glass-panel">
+      <div class="modal-header">
+        <h3>Kelola Video</h3>
+        <button class="modal-close" data-close-modal="modal-edit-video">✕</button>
+      </div>
+      <form id="edit-video-form" class="modal-body stack-form">
+        <input type="hidden" id="ev-channel-id" />
+        <input type="hidden" id="ev-video-id" />
+        <div class="field">
+          <label>Judul Video</label>
+          <input type="text" id="ev-title" class="input" maxlength="100" required />
+        </div>
+        <div class="field">
+          <label>Deskripsi</label>
+          <textarea id="ev-desc" class="input textarea" rows="4"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label>Privasi</label>
+            <select id="ev-privacy" class="input">
+              <option value="public">Publik (Public)</option>
+              <option value="unlisted">Tidak Publik (Unlisted)</option>
+              <option value="private">Pribadi (Private)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tag (pisahkan dengan koma)</label>
+            <input type="text" id="ev-tags" class="input" />
+          </div>
+        </div>
+        <div class="modal-actions space-between mt-16">
+          <button type="button" id="btn-ev-delete" class="btn btn-danger">Hapus Video</button>
+          <div class="row-actions">
+            <a id="ev-yt-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Buka di YouTube</a>
+            <button type="submit" id="btn-ev-save" class="btn btn-primary">Simpan Perubahan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
