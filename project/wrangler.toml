@@ -1,4 +1,4 @@
-name = "creator-lndk999"
+name = "youtubersukses1"
 main = "src/worker.js"
 compatibility_date = "2025-01-01"
 
@@ -10,14 +10,14 @@ not_found_handling = "single-page-application"
 
 [[kv_namespaces]]
 binding = "ACCOUNTS_KV"
-id = "928dcf4e2eea4142b95046c4953065b5"
+id = "e0c5730a661844aa97c8f57b1b5692b7"
 
 [triggers]
 # Berjalan otomatis setiap 30 menit untuk pantau event baru & kirim laporan harian pukul 21:00 WIB
 crons = ["*/30 * * * *"]
 
 [vars]
-ADMIN_PASSWORD = "agung192700"
+ADMIN_PASSWORD = "suksesbersama"
 DEFAULT_LANGUAGE = "id"
 DEFAULT_CURRENCY = "IDR"
 USD_TO_IDR_RATE = "16200"
